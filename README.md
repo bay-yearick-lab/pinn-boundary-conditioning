@@ -11,6 +11,8 @@
 
 Yong Yi Bay and Kathleen A. Yearick
 
+How to predict, before training, what the boundary-loss weight in a physics-informed neural network (PINN) will cost, and three ways to remove the boundary leak instead of tuning that weight. Exact theory in NumPy/SciPy, neural experiments in PyTorch (CUDA when available), 101 automated verification checks.
+
 ## Overview
 
 The boundary weight in a physics-informed neural network (PINN) is a classical quadratic penalty parameter, and its cost can be computed before training. In the fixed-feature or tangent-kernel regime the boundary violation of the trained minimizer is exactly (N + λI)<sup>-1</sup>y\*, where y\* is the Lagrange multiplier of the hard-constrained least-squares problem and N is a boundary Schur complement. That one identity gives a two-sided leak bound at every weight, a U-shaped conditioning valley, and a leak-conditioning product with the a-priori limit ρσ<sub>B</sub><sup>2</sup>/μ. On 3D Poisson and a 3D anisotropic 1:40:1600 operator the predicted product matches the measured one to a median 0.36% and 0.22% over ten seeds.
@@ -132,7 +134,7 @@ make assets             # README images from data/ and paper figures
 make benchmarks         # benchmarks/results.md
 ```
 
-Benchmarks are in [`benchmarks/results.md`](benchmarks/results.md): on the 3D testbeds the a-priori diagnostic constants cost 20 ms against 0.34 s for the 85-weight direct-solve sweep they replace, and one GPU training run of the 6x128 3D network takes 11 s (soft penalty) to 44 s (hard twin).
+Benchmarks are in [`benchmarks/results.md`](benchmarks/results.md): on the 3D testbeds the a-priori diagnostic constants cost 18 to 19 ms against 0.30 s for the 85-weight direct-solve sweep they replace, and one GPU training run of the 6x128 3D network takes 11 s (soft penalty) to 44 s (hard twin).
 
 ## Citation
 
